@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>明治大学サッカー部 インカレ応援ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --shikon:#2b0a4a;
+    --shikon-2:#3d1266;
+    --shikon-deep:#1d0633;
+    --gold:#c9a86a;
+    --paper:#f6f3f8;
+    --card:#ffffff;
+    --ink:#1e1428;
+    --muted:#6b5f7a;
+    --line:#e6ddf0;
+    --accent-bg:#efe8f7;
+    --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#17101f;
+      --card:#241733;
+      --ink:#f2ecf8;
+      --muted:#b9a9cc;
+      --line:#3a2a52;
+      --accent-bg:#2f1d47;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button,[role="button"],a.btn{min-height:44px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:linear-gradient(160deg,var(--shikon-deep) 0%,var(--shikon) 55%,var(--shikon-2) 100%);
+    color:#fff;
+    padding:28px 18px 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:auto -60px -90px auto;
+    width:260px;height:260px;border-radius:50%;
+    border:44px solid rgba(255,255,255,.06);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:1}
+  .org{font-size:.82rem;letter-spacing:.08em;opacity:.85;font-weight:500}
+  .org b{font-weight:700}
+  h1{
+    font-family:"Noto Serif JP",serif;
+    font-size:clamp(1.65rem,6.2vw,2.5rem);
+    line-height:1.35;font-weight:900;margin:.45em 0 .3em;letter-spacing:.01em;
+  }
+  h1 .thin{display:block;font-size:.52em;font-weight:700;letter-spacing:.14em;color:var(--gold);font-family:"Noto Sans JP",sans-serif;margin-bottom:.35em}
+  .hero-lead{font-size:.98rem;opacity:.94;margin:0 0 18px;max-width:34em}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:22px}
+  .hero-facts span{
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:500;background:rgba(255,255,255,.08);
+  }
+
+  main{max-width:760px;margin:0 auto;padding:18px 14px 8px}
+  section{margin:0 0 26px}
+  h2{
+    font-size:1.12rem;font-weight:900;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:.02em;
+  }
+  h2::before{content:"";width:5px;height:1.15em;background:var(--shikon);border-radius:3px;flex:none}
+  @media (prefers-color-scheme: dark){ h2::before{background:var(--gold)} }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 16px;box-shadow:0 2px 10px rgba(43,10,74,.06);
+  }
+  p{margin:0 0 .8em}
+  p:last-child{margin-bottom:0}
+  .small{font-size:.86rem;color:var(--muted)}
+
+  /* ---------- next match ---------- */
+  .match-card{
+    background:var(--card);border:2px solid var(--shikon);border-radius:18px;overflow:hidden;
+    box-shadow:0 6px 22px rgba(43,10,74,.14);
+  }
+  @media (prefers-color-scheme: dark){ .match-card{border-color:var(--gold)} }
+  .match-head{
+    background:var(--shikon);color:#fff;padding:12px 16px;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .match-head .stage{font-weight:900;font-size:1.05rem;letter-spacing:.06em}
+  .match-head .fee{font-size:.82rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 10px}
+  .match-body{padding:18px 16px 16px;text-align:center}
+  .match-date{font-size:clamp(1.3rem,5.4vw,1.7rem);font-weight:900;line-height:1.4}
+  .match-date small{display:block;font-size:.85rem;font-weight:700;color:var(--muted);letter-spacing:.1em}
+  .vs{
+    display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 6px;flex-wrap:wrap;
+  }
+  .vs .team{font-size:clamp(1.25rem,5.6vw,1.65rem);font-weight:900}
+  .vs .mark{
+    font-size:.78rem;font-weight:900;color:#fff;background:var(--shikon);
+    border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none;letter-spacing:.03em;
+  }
+  .venue{font-weight:700;margin-top:8px}
+  .venue small{display:block;font-weight:500;color:var(--muted);font-size:.86rem}
+  .countdown{
+    margin:16px auto 4px;background:var(--accent-bg);border-radius:12px;padding:12px 10px;
+  }
+  .countdown .label{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.08em}
+  .cd-nums{display:flex;justify-content:center;gap:6px;margin-top:4px}
+  .cd-cell{min-width:62px}
+  .cd-cell b{display:block;font-size:1.7rem;line-height:1.15;font-variant-numeric:tabular-nums;font-weight:900}
+  .cd-cell span{font-size:.72rem;color:var(--muted);font-weight:700}
+  .cd-sep{font-size:1.4rem;font-weight:900;align-self:flex-start;padding-top:2px;color:var(--muted)}
+  .cd-done{font-size:1.15rem;font-weight:900;padding:6px 0 2px}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn{
+    flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    text-decoration:none;font-weight:700;font-size:.95rem;border-radius:12px;padding:12px 14px;
+    border:1.5px solid var(--shikon);color:var(--shikon);background:var(--card);
+  }
+  .btn.primary{background:var(--shikon);color:#fff}
+  @media (prefers-color-scheme: dark){
+    .btn{border-color:var(--gold);color:var(--ink)}
+    .btn.primary{background:var(--gold);color:#241733;border-color:var(--gold)}
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+
+  /* ---------- results ---------- */
+  .results{list-style:none;margin:0;padding:0}
+  .results li{
+    display:flex;align-items:baseline;gap:12px;padding:11px 2px;border-bottom:1px dashed var(--line);
+  }
+  .results li:last-child{border-bottom:none}
+  .results .round{flex:none;width:6.2em;font-size:.8rem;font-weight:700;color:var(--muted)}
+  .results .score{font-weight:900;font-size:1.12rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .results .opp{font-weight:700}
+  .results .opp small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+  .badge-note{
+    margin-top:12px;background:var(--accent-bg);border-radius:10px;padding:10px 14px;
+    font-weight:700;text-align:center;font-size:.95rem;
+  }
+
+  /* ---------- records ---------- */
+  .rec-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media (min-width:620px){ .rec-grid{grid-template-columns:1fr 1fr} }
+  .rec h3{margin:0 0 8px;font-size:.95rem;font-weight:900;letter-spacing:.06em}
+  .rec ul{list-style:none;margin:0;padding:0}
+  .rec li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .rec li:last-child{border-bottom:none}
+  .rec .who{font-weight:700;font-size:.95rem}
+  .rec .who small{display:block;font-weight:500;color:var(--muted);font-size:.76rem}
+  .rec .num{font-weight:900;font-size:1.05rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .streak{margin-top:10px;font-size:.85rem;color:var(--muted)}
+  .streak b{color:var(--ink)}
+
+  /* ---------- conditional ---------- */
+  .cond li{margin-bottom:.6em}
+  .cond li:last-child{margin-bottom:0}
+  .cond .when{font-weight:900}
+  .cond-note{font-weight:900;color:var(--shikon)}
+  @media (prefers-color-scheme: dark){ .cond-note{color:var(--gold)} }
+
+  /* ---------- closing / footer ---------- */
+  .closing{
+    background:var(--shikon);color:#fff;border-radius:16px;text-align:center;padding:26px 18px;
+  }
+  .closing .phrase{font-family:"Noto Serif JP",serif;font-size:clamp(1.25rem,5vw,1.6rem);font-weight:900;margin:0 0 6px}
+  .closing p{opacity:.88;font-size:.9rem}
+  .links{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:560px){ .links{grid-template-columns:1fr 1fr} }
+  .link-card{
+    display:flex;align-items:center;gap:12px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:56px;
+  }
+  .link-card .t{font-weight:700;font-size:.95rem;line-height:1.45}
+  .link-card .t small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+  .link-card .arrow{margin-left:auto;font-weight:900;color:var(--muted)}
+  footer{max-width:760px;margin:0 auto;padding:4px 18px 30px}
+  .disclaimer{font-size:.78rem;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="org">明治大学元父母の会 ｜ 応援ガイド</p>
+    <h1><span class="thin">全日本大学サッカー選手権大会（インカレ）</span>明治大学サッカー部<br>インカレ応援ガイド</h1>
+    <p class="hero-lead">0―0のまま、延長へ。それでも走り続けて、準々決勝を2―0で勝ち抜きました。次は、決勝をかけた明早戦です。</p>
+    <div class="hero-facts">
+      <span>関東地区 第8代表</span>
+      <span>17年連続 25回目の出場</span>
+      <span>過去4度の優勝（1958／2009／2019／2023）</span>
+      <span>ここまで全勝</span>
+      <span>3年ぶりの優勝を目指す</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 次の試合 -->
+  <section aria-labelledby="next-match">
+    <h2 id="next-match">次の試合 ― 準決勝</h2>
+    <div class="match-card">
+      <div class="match-head">
+        <span class="stage">準決勝 ― 決勝をかけた明早戦</span>
+        <span class="fee">一般 2,000円／高校生以下無料</span>
+      </div>
+      <div class="match-body">
+        <p class="match-date"><small>2026年</small>12月16日（水）11:00 kick off</p>
+        <div class="vs">
+          <span class="team">明治大学</span>
+          <span class="mark">VS</span>
+          <span class="team">早稲田大学</span>
+        </div>
+        <p class="venue">三ツ沢公園陸上競技場<small>神奈川県横浜市</small></p>
+        <p class="small" style="margin-top:6px">高校生以下は無料です（身分証明書の提示が必要）。</p>
+
+        <div class="countdown" role="timer" aria-label="キックオフまでのカウントダウン">
+          <div class="label">キックオフまで</div>
+          <div class="cd-nums" id="cdNums">
+            <div class="cd-cell"><b id="cdD">―</b><span>日</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-cell"><b id="cdH">―</b><span>時間</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-cell"><b id="cdM">―</b><span>分</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-cell"><b id="cdS">―</b><span>秒</span></div>
+          </div>
+          <div class="cd-done" id="cdDone" hidden>本日 11:00 キックオフです</div>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E3%83%84%E6%B2%A2%E5%85%AC%E5%9C%92%E9%99%B8%E4%B8%8A%E7%AB%B6%E6%8A%80%E5%A0%B4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            会場を地図で開く
+          </a>
+        </div>
+        <p style="margin-top:16px;font-weight:700">行ける人は三ツ沢へ。行けない人は配信で、同じ時間に。</p>
+        <p class="small">全日本大学サッカー連盟（JUFA）の公式YouTubeチャンネルで、全試合がライブ配信されます（実況や得点者の表示はありません）。</p>
+        <div class="btn-row">
+          <a class="btn" href="https://www.youtube.com/@JUFA_Japan/streams" target="_blank" rel="noopener">JUFA公式YouTube配信を見る</a>
+        </div>
+        <p class="small" style="margin-top:12px">サッカーは、最初はボールとゴールだけ見れば大丈夫。初めての観戦にもおすすめです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ここまでの結果 -->
+  <section aria-labelledby="results">
+    <h2 id="results">ここまでの結果</h2>
+    <div class="card">
+      <ul class="results">
+        <li>
+          <span class="round">予選ラウンド</span>
+          <span class="score">7 ― 1</span>
+          <span class="opp">高松大学<small>四国地区 第1代表</small></span>
+        </li>
+        <li>
+          <span class="round">第1節</span>
+          <span class="score">2 ― 1</span>
+          <span class="opp">国士舘大学<small>関東地区 第1代表</small></span>
+        </li>
+        <li>
+          <span class="round">第2節</span>
+          <span class="score">2 ― 1</span>
+          <span class="opp">関西学院大学<small>関西地区 第2代表</small></span>
+        </li>
+        <li>
+          <span class="round">第3節</span>
+          <span class="score">3 ― 0</span>
+          <span class="opp">新潟医療福祉大学<small>北信越地区 第1代表</small></span>
+        </li>
+        <li>
+          <span class="round">準々決勝</span>
+          <span class="score">2 ― 0</span>
+          <span class="opp">常葉大学<small>延長後半に宇水聖凌、終了間際に近野伸大が得点</small></span>
+        </li>
+      </ul>
+      <p class="badge-note">予選から準々決勝まで ― ここまで全勝</p>
+    </div>
+  </section>
+
+  <!-- 記録 -->
+  <section aria-labelledby="records">
+    <h2 id="records">ここまでの記録</h2>
+    <div class="rec-grid">
+      <div class="card rec">
+        <h3>得点</h3>
+        <ul>
+          <li><span class="who">前澤 拓城<small>FW 9 ・ 4年</small></span><span class="num">4得点</span></li>
+          <li><span class="who">久保原 心優<small>FW 29 ・ 2年</small></span><span class="num">3得点</span></li>
+          <li><span class="who">宇水 聖凌<small>MF 10 ・ 4年</small></span><span class="num">4得点</span></li>
+          <li><span class="who">小澤 晴樹<small>DF 3 ・ 4年</small></span><span class="num">2得点</span></li>
+          <li><span class="who">坂上 輝<small>MF 11 ・ 4年</small></span><span class="num">1得点</span></li>
+          <li><span class="who">山端 寧生<small>法 ・ 2年</small></span><span class="num">1得点</span></li>
+          <li><span class="who">近野 伸大</span><span class="num">1得点</span></li>
+        </ul>
+        <p class="streak">準々決勝までの記録です。延長後半の宇水聖凌の先制点が、決勝への扉を開きました。</p>
+      </div>
+      <div class="card rec">
+        <h3>アシスト（グループステージ終了時点）</h3>
+        <ul>
+          <li><span class="who">久保原 心優<small>FW 29 ・ 2年</small></span><span class="num">3</span></li>
+          <li><span class="who">坂上 輝<small>MF 11 ・ 4年</small></span><span class="num">2</span></li>
+          <li><span class="who">内山 開翔<small>DF 12 ・ 3年</small></span><span class="num">2</span></li>
+          <li><span class="who">宇水 聖凌<small>MF 10 ・ 4年</small></span><span class="num">1</span></li>
+          <li><span class="who">石井 陽<small>MF 14 ・ 2年</small></span><span class="num">1</span></li>
+          <li><span class="who">桒原 陸人<small>DF 6 ・ 2年</small></span><span class="num">1</span></li>
+          <li><span class="who">小澤 晴樹<small>DF 3 ・ 4年</small></span><span class="num">1</span></li>
+        </ul>
+        <p class="streak">アシストはグループステージ終了時点の記録です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 勝ち進んだ場合 -->
+  <section aria-labelledby="next-rounds">
+    <h2 id="next-rounds">勝ち進んだ場合の日程</h2>
+    <div class="card">
+      <p class="cond-note">※以下は、勝ち進んだ場合の日程です。</p>
+      <ul class="cond" style="margin:.4em 0 0;padding-left:1.2em">
+        <li><span class="when">決勝 ― 12月19日（土）12:00 kick off</span><br>
+          駒沢オリンピック公園総合運動場陸上競技場（東京都世田谷区）</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- リンク -->
+  <section aria-labelledby="links">
+    <h2 id="links">関連リンク</h2>
+    <div class="links">
+      <a class="link-card" href="https://www.instagram.com/meiji_motofubo/" target="_blank" rel="noopener">
+        <span class="t">元父母の会 公式Instagram<small>@meiji_motofubo</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="link-card" href="https://meiji-culture.github.io/meiji-navi/" target="_blank" rel="noopener">
+        <span class="t">めいじ応援ナビ<small>明治の応援情報をまとめたページ</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 締め -->
+  <section>
+    <div class="closing">
+      <p class="phrase">一戦一戦、学生を応援します</p>
+      <p>明治大学元父母の会</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="disclaimer">※このページは大学公式のものではなく、明治大学元父母の会が独自に作った応援ガイドです。日時・会場は主催者の公式ページでもご確認ください。</p>
+</footer>
+
+<script>
+(function(){
+  // 2026-12-16 11:00 JST = 02:00 UTC
+  var target = Date.UTC(2026, 11, 16, 2, 0, 0);
+  var dEl=document.getElementById('cdD'), hEl=document.getElementById('cdH'),
+      mEl=document.getElementById('cdM'), sEl=document.getElementById('cdS'),
+      nums=document.getElementById('cdNums'), done=document.getElementById('cdDone');
+  function pad(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      nums.style.display='none';
+      done.hidden=false;
+      return;
+    }
+    var sec = Math.floor(diff/1000);
+    var d = Math.floor(sec/86400);
+    var h = Math.floor(sec%86400/3600);
+    var m = Math.floor(sec%3600/60);
+    var s = sec%60;
+    dEl.textContent = d;
+    hEl.textContent = pad(h);
+    mEl.textContent = pad(m);
+    sEl.textContent = pad(s);
+    setTimeout(tick, 1000 - (Date.now()%1000) + 20);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
