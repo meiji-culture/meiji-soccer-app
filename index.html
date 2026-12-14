@@ -47,36 +47,125 @@
   a{color:inherit}
   button,[role="button"],a.btn{min-height:44px}
 
-  /* ---------- hero ---------- */
+  /* ---------- hero (app cover) ---------- */
   .hero{
-    background:linear-gradient(160deg,var(--shikon-deep) 0%,var(--shikon) 55%,var(--shikon-2) 100%);
+    background:
+      radial-gradient(560px 300px at 85% -60px, rgba(201,168,106,.28), transparent 65%),
+      linear-gradient(165deg,var(--shikon-deep) 0%,var(--shikon) 55%,var(--shikon-2) 100%);
     color:#fff;
-    padding:28px 18px 0;
+    padding:22px 18px 28px;
     position:relative;
     overflow:hidden;
+    text-align:center;
   }
-  .hero::after{
-    content:"";
-    position:absolute;inset:auto -60px -90px auto;
-    width:260px;height:260px;border-radius:50%;
-    border:44px solid rgba(255,255,255,.06);
-    pointer-events:none;
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;
+    border:2px solid rgba(255,255,255,.07);pointer-events:none;
   }
+  .hero::before{width:340px;height:340px;inset:-190px auto auto -130px}
+  .hero::after{width:420px;height:420px;inset:auto -210px -270px auto}
   .hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:1}
-  .org{font-size:.82rem;letter-spacing:.08em;opacity:.85;font-weight:500}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .org{font-size:.82rem;letter-spacing:.08em;opacity:.88;font-weight:500;margin:0;text-align:left}
   .org b{font-weight:700}
+  .hero-badge{
+    flex:none;font-size:.76rem;font-weight:700;letter-spacing:.1em;color:var(--gold);
+    border:1px solid rgba(201,168,106,.65);border-radius:999px;padding:4px 12px;
+  }
+  .hero-kicker{
+    margin:22px 0 0;font-size:clamp(.72rem,3.4vw,.84rem);font-weight:700;letter-spacing:.1em;color:var(--gold);white-space:nowrap;
+  }
   h1{
     font-family:"Noto Serif JP",serif;
-    font-size:clamp(1.65rem,6.2vw,2.5rem);
-    line-height:1.35;font-weight:900;margin:.45em 0 .3em;letter-spacing:.01em;
+    font-size:clamp(2.05rem,9.4vw,3.55rem);
+    line-height:1.3;font-weight:900;margin:.18em 0 .35em;letter-spacing:.02em;
   }
-  h1 .thin{display:block;font-size:.52em;font-weight:700;letter-spacing:.14em;color:var(--gold);font-family:"Noto Sans JP",sans-serif;margin-bottom:.35em}
-  .hero-lead{font-size:.98rem;opacity:.94;margin:0 0 18px;max-width:34em}
-  .hero-facts{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:22px}
+  .hero-lead{font-size:.96rem;opacity:.94;margin:0 auto;max-width:33em}
+
+  /* M trajectory + rotating ball */
+  .m-visual{display:block;width:min(560px,100%);height:auto;margin:4px auto 0}
+  .m-under{fill:none;stroke:rgba(255,255,255,.22);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 11}
+  .m-line{
+    fill:none;stroke:var(--gold);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:100;stroke-dashoffset:100;opacity:0;
+    animation:m-draw 7.5s ease-in-out infinite;
+  }
+  .ball-float{animation:ball-float 5s ease-in-out infinite alternate}
+  .ball-spin{transform-box:fill-box;transform-origin:center;animation:ball-spin 16s linear infinite}
+  @keyframes m-draw{
+    0%{stroke-dashoffset:100;opacity:0}
+    10%{opacity:1}
+    55%{stroke-dashoffset:0;opacity:1}
+    86%{stroke-dashoffset:0;opacity:1}
+    100%{stroke-dashoffset:0;opacity:0}
+  }
+  @keyframes ball-spin{to{transform:rotate(360deg)}}
+  @keyframes ball-float{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+  @media (prefers-reduced-motion: reduce){
+    .m-line{animation:none;stroke-dashoffset:0;opacity:1}
+    .ball-float,.ball-spin{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* VS card */
+  .vs-card{
+    margin-top:8px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:18px 14px 16px;
+  }
+  .vs-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+  .vs-team{font-size:clamp(1.35rem,6.2vw,1.95rem);font-weight:900;letter-spacing:.03em}
+  .vs-mark{
+    flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:var(--gold);color:#241733;font-size:.82rem;font-weight:900;letter-spacing:.04em;
+  }
+  .vs-meta{margin:12px 0 0;font-size:.95rem;line-height:1.65}
+  .vs-meta strong{display:block;font-size:clamp(1.15rem,5.6vw,1.45rem);font-weight:900}
+  .vs-year{display:block;font-size:.8rem;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+  .vs-meta .kick{font-size:.78em;font-weight:700}
+  .vs-fee{
+    display:inline-block;margin:10px 0 0;font-size:.84rem;font-weight:700;
+    border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px;background:rgba(255,255,255,.07);
+  }
+
+  /* countdown */
+  .countdown{margin-top:18px}
+  .countdown .label{font-size:.8rem;font-weight:700;letter-spacing:.22em;color:var(--gold)}
+  .cd-nums{display:flex;justify-content:center;gap:8px;margin-top:8px}
+  .cd-cell{
+    flex:1 1 0;max-width:96px;background:rgba(0,0,0,.26);
+    border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:9px 2px 7px;
+  }
+  .cd-cell b{display:block;font-size:clamp(1.7rem,7.5vw,2.3rem);line-height:1.15;font-variant-numeric:tabular-nums;font-weight:900}
+  .cd-cell span{font-size:.72rem;font-weight:700;opacity:.82}
+  .cd-done{font-size:1.22rem;font-weight:900;color:var(--gold);padding:10px 0 2px}
+
+  /* action buttons */
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;text-align:left}
+  .action{
+    display:flex;align-items:center;gap:11px;min-height:62px;
+    border-radius:16px;padding:11px 14px;text-decoration:none;font-weight:800;font-size:1rem;line-height:1.35;
+  }
+  .action svg{width:23px;height:23px;flex:none}
+  .action small{display:block;font-size:.76rem;font-weight:500;opacity:.85;margin-top:1px}
+  .action.primary{background:var(--gold);color:#241733}
+  .action.solid{background:#fff;color:var(--shikon)}
+  .action.wide{
+    grid-column:1/-1;justify-content:center;text-align:center;min-height:56px;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.38);color:#fff;
+  }
+  .action.wide small{display:inline;margin:0 0 0 8px}
+  .hero-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+  .hero-nav a{
+    display:inline-flex;align-items:center;min-height:40px;padding:6px 15px;
+    border:1px solid rgba(255,255,255,.32);border-radius:999px;
+    font-size:.85rem;font-weight:700;text-decoration:none;color:#fff;
+  }
+  .hero-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:20px}
   .hero-facts span{
-    border:1px solid rgba(255,255,255,.35);
-    border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:500;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:4px 11px;font-size:.76rem;font-weight:500;background:rgba(255,255,255,.06);
   }
+  h2[id]{scroll-margin-top:18px}
 
   main{max-width:760px;margin:0 auto;padding:18px 14px 8px}
   section{margin:0 0 26px}
@@ -106,28 +195,6 @@
   .match-head .stage{font-weight:900;font-size:1.05rem;letter-spacing:.06em}
   .match-head .fee{font-size:.82rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 10px}
   .match-body{padding:18px 16px 16px;text-align:center}
-  .match-date{font-size:clamp(1.3rem,5.4vw,1.7rem);font-weight:900;line-height:1.4}
-  .match-date small{display:block;font-size:.85rem;font-weight:700;color:var(--muted);letter-spacing:.1em}
-  .vs{
-    display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 6px;flex-wrap:wrap;
-  }
-  .vs .team{font-size:clamp(1.25rem,5.6vw,1.65rem);font-weight:900}
-  .vs .mark{
-    font-size:.78rem;font-weight:900;color:#fff;background:var(--shikon);
-    border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none;letter-spacing:.03em;
-  }
-  .venue{font-weight:700;margin-top:8px}
-  .venue small{display:block;font-weight:500;color:var(--muted);font-size:.86rem}
-  .countdown{
-    margin:16px auto 4px;background:var(--accent-bg);border-radius:12px;padding:12px 10px;
-  }
-  .countdown .label{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.08em}
-  .cd-nums{display:flex;justify-content:center;gap:6px;margin-top:4px}
-  .cd-cell{min-width:62px}
-  .cd-cell b{display:block;font-size:1.7rem;line-height:1.15;font-variant-numeric:tabular-nums;font-weight:900}
-  .cd-cell span{font-size:.72rem;color:var(--muted);font-weight:700}
-  .cd-sep{font-size:1.4rem;font-weight:900;align-self:flex-start;padding-top:2px;color:var(--muted)}
-  .cd-done{font-size:1.15rem;font-weight:900;padding:6px 0 2px}
   .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .btn{
     flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -199,9 +266,68 @@
 
 <header class="hero">
   <div class="hero-inner">
-    <p class="org">明治大学元父母の会 ｜ 応援ガイド</p>
-    <h1><span class="thin">全日本大学サッカー選手権大会（インカレ）</span>明治大学サッカー部<br>インカレ応援ガイド</h1>
+    <div class="hero-top">
+      <p class="org">明治大学元父母の会</p>
+      <span class="hero-badge">応援ガイド</span>
+    </div>
+    <p class="hero-kicker">全日本大学サッカー選手権大会（インカレ）準決勝</p>
+    <h1>決勝をかけた明早戦</h1>
     <p class="hero-lead">0―0のまま、延長へ。それでも走り続けて、準々決勝を2―0で勝ち抜きました。次は、決勝をかけた明早戦です。</p>
+
+    <svg class="m-visual" viewBox="0 0 640 160" aria-hidden="true" focusable="false">
+      <path class="m-under" d="M36 124 L176 40 L308 108 L440 40 L556 116"/>
+      <path class="m-line" pathLength="100" d="M36 124 L176 40 L308 108 L440 40 L556 116"/>
+      <circle cx="36" cy="124" r="5" fill="#c9a86a"/>
+      <g class="ball-float"><g transform="translate(556 116)">
+          <circle r="30" fill="#ffffff"/>
+          <clipPath id="ballClip"><circle r="30"/></clipPath>
+          <g class="ball-spin" clip-path="url(#ballClip)"><polygon points="24.7,-17.9 14.1,-14.4 7.5,-23.5 14.1,-32.5 24.7,-29.0" fill="#2b0a4a"/><polygon points="24.6,18.0 18.1,9.0 24.6,-0.1 35.3,3.4 35.3,14.5" fill="#2b0a4a"/><polygon points="-9.5,29.0 -2.9,20.0 7.7,23.4 7.7,34.6 -2.9,38.0" fill="#2b0a4a"/><polygon points="-30.5,-0.1 -19.9,3.4 -19.9,14.5 -30.5,18.0 -37.1,9.0" fill="#2b0a4a"/><polygon points="-9.4,-29.0 -9.4,-17.9 -20.0,-14.4 -26.5,-23.5 -20.0,-32.5" fill="#2b0a4a"/><line x1="0.0" y1="-11.5" x2="0.0" y2="-30.0" stroke="#2b0a4a" stroke-width="2.4"/><line x1="10.9" y1="-3.6" x2="28.5" y2="-9.3" stroke="#2b0a4a" stroke-width="2.4"/><line x1="6.8" y1="9.3" x2="17.6" y2="24.3" stroke="#2b0a4a" stroke-width="2.4"/><line x1="-6.8" y1="9.3" x2="-17.6" y2="24.3" stroke="#2b0a4a" stroke-width="2.4"/><line x1="-10.9" y1="-3.6" x2="-28.5" y2="-9.3" stroke="#2b0a4a" stroke-width="2.4"/><polygon points="0.0,-11.5 10.9,-3.6 6.8,9.3 -6.8,9.3 -10.9,-3.6" fill="#2b0a4a"/></g>
+          <circle r="30" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
+        </g></g>
+    </svg>
+
+    <div class="vs-card">
+      <div class="vs-row">
+        <span class="vs-team">明治大学</span>
+        <span class="vs-mark">VS</span>
+        <span class="vs-team">早稲田大学</span>
+      </div>
+      <p class="vs-meta"><span class="vs-year">2026年</span><strong>12月16日（水）11:00 <span class="kick">kick off</span></strong>三ツ沢公園陸上競技場（神奈川県横浜市）</p>
+      <p class="vs-fee">一般 2,000円／高校生以下無料</p>
+    </div>
+
+    <div class="countdown" role="timer" aria-label="キックオフまでのカウントダウン">
+      <div class="label">キックオフまで</div>
+      <div class="cd-nums" id="cdNums">
+        <div class="cd-cell"><b id="cdD">―</b><span>日</span></div>
+        <div class="cd-cell"><b id="cdH">―</b><span>時間</span></div>
+        <div class="cd-cell"><b id="cdM">―</b><span>分</span></div>
+        <div class="cd-cell"><b id="cdS">―</b><span>秒</span></div>
+      </div>
+      <div class="cd-done" id="cdDone" hidden>本日 11:00 キックオフです</div>
+    </div>
+
+    <nav class="hero-actions" aria-label="応援メニュー">
+      <a class="action primary" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E3%83%84%E6%B2%A2%E5%85%AC%E5%9C%92%E9%99%B8%E4%B8%8A%E7%AB%B6%E6%8A%80%E5%A0%B4" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>会場の地図<small>会場までの道案内</small></span>
+      </a>
+      <a class="action solid" href="https://www.youtube.com/@JUFA_Japan/streams" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+        <span>配信で応援<small>JUFA公式YouTube</small></span>
+      </a>
+      <a class="action wide" href="#results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M5 9h14M5 14h9"/><path d="m15 17 3 3 3-3"/></svg>
+        <span>ここまでの結果へ<small>予選から全勝</small></span>
+      </a>
+    </nav>
+
+    <nav class="hero-nav" aria-label="ページ内メニュー">
+      <a href="#records">ここまでの記録</a>
+      <a href="#next-rounds">勝ち進んだ場合の日程</a>
+      <a href="#links">関連リンク</a>
+    </nav>
+
     <div class="hero-facts">
       <span>関東地区 第8代表</span>
       <span>17年連続 25回目の出場</span>
@@ -223,37 +349,15 @@
         <span class="fee">一般 2,000円／高校生以下無料</span>
       </div>
       <div class="match-body">
-        <p class="match-date"><small>2026年</small>12月16日（水）11:00 kick off</p>
-        <div class="vs">
-          <span class="team">明治大学</span>
-          <span class="mark">VS</span>
-          <span class="team">早稲田大学</span>
-        </div>
-        <p class="venue">三ツ沢公園陸上競技場<small>神奈川県横浜市</small></p>
+        <p style="font-weight:700">行ける人は三ツ沢へ。行けない人は配信で、同じ時間に。</p>
         <p class="small" style="margin-top:6px">高校生以下は無料です（身分証明書の提示が必要）。</p>
-
-        <div class="countdown" role="timer" aria-label="キックオフまでのカウントダウン">
-          <div class="label">キックオフまで</div>
-          <div class="cd-nums" id="cdNums">
-            <div class="cd-cell"><b id="cdD">―</b><span>日</span></div>
-            <div class="cd-sep">:</div>
-            <div class="cd-cell"><b id="cdH">―</b><span>時間</span></div>
-            <div class="cd-sep">:</div>
-            <div class="cd-cell"><b id="cdM">―</b><span>分</span></div>
-            <div class="cd-sep">:</div>
-            <div class="cd-cell"><b id="cdS">―</b><span>秒</span></div>
-          </div>
-          <div class="cd-done" id="cdDone" hidden>本日 11:00 キックオフです</div>
-        </div>
-
         <div class="btn-row">
-          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E3%83%84%E6%B2%A2%E5%85%AC%E5%9C%92%E9%99%B8%E4%B8%8A%E7%AB%B6%E6%8A%80%E5%A0%B4" target="_blank" rel="noopener">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E3%83%84%E6%B2%A2%E5%85%AC%E5%9C%92%E9%99%B8%E4%B8%8A%E7%AB%B6%E6%8A%80%E5%A0%B4" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             会場を地図で開く
           </a>
         </div>
-        <p style="margin-top:16px;font-weight:700">行ける人は三ツ沢へ。行けない人は配信で、同じ時間に。</p>
-        <p class="small">全日本大学サッカー連盟（JUFA）の公式YouTubeチャンネルで、全試合がライブ配信されます（実況や得点者の表示はありません）。</p>
+        <p class="small" style="margin-top:16px">全日本大学サッカー連盟（JUFA）の公式YouTubeチャンネルで、全試合がライブ配信されます（実況や得点者の表示はありません）。</p>
         <div class="btn-row">
           <a class="btn" href="https://www.youtube.com/@JUFA_Japan/streams" target="_blank" rel="noopener">JUFA公式YouTube配信を見る</a>
         </div>
