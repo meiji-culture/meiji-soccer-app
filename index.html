@@ -1,511 +1,330 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>明治大学サッカー部 インカレ応援ガイド</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<!-- ============================================================
+  ファイル名: index.html（めいじ応援ナビ）
+  バージョン: v30（2026-12-16）
+  内容: サッカー決勝カードに対戦相手（関西学院大学）を追加
+        （v29: トップにバージョン表示を追加／v28: サッカー部 決勝 応援ガイドへのボタンに差し替え）
+============================================================ -->
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>めいじ応援ナビ｜明治大学元父母の会</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2A1757">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
-  :root{
-    --shikon:#2b0a4a;
-    --shikon-2:#3d1266;
-    --shikon-deep:#1d0633;
-    --gold:#c9a86a;
-    --paper:#f6f3f8;
-    --card:#ffffff;
-    --ink:#1e1428;
-    --muted:#6b5f7a;
-    --line:#e6ddf0;
-    --accent-bg:#efe8f7;
-    --bottom-padding:0px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --paper:#17101f;
-      --card:#241733;
-      --ink:#f2ecf8;
-      --muted:#b9a9cc;
-      --line:#3a2a52;
-      --accent-bg:#2f1d47;
-    }
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
-    background:var(--paper);
-    color:var(--ink);
-    line-height:1.75;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit}
-  button,[role="button"],a.btn{min-height:44px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#ECEAF4;color:#1e1a2e}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 14px 40px;display:flex;gap:26px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.side{max-width:430px;background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(42,23,87,.10)}
+.side h1{font-size:21px;color:#2A1757;line-height:1.45}.side h2{font-size:16px;color:#2A1757;margin:18px 0 6px}
+.side p,.side li{font-size:14.5px;line-height:1.75}.side ul{padding-left:20px}
+.badge{display:inline-block;background:#B3261E;color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.phone{width:100%;max-width:430px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 10px 34px rgba(42,23,87,.22);border:1.5px solid #d9d4ea;display:flex;flex-direction:column;height:100dvh;max-height:100dvh;border-radius:0;border:none}
+.demo-bar{display:block;background:linear-gradient(180deg,#C62828,#A51F18);color:#fff;text-align:center;font-size:14.5px;font-weight:700;padding:11px 10px;text-decoration:none;border-bottom:3px solid #F5B921;box-shadow:0 2px 6px rgba(0,0,0,.25);position:relative;z-index:2}
+.demo-bar .db-cta{display:inline-block;background:#fff;color:#B3261E;border-radius:999px;padding:2px 10px;margin-left:6px;font-size:13.5px;animation:dbpulse 2s ease-in-out infinite}
+@keyframes dbpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.app-head{background:#2A1757;color:#fff;padding:16px 18px 13px}
+.app-head .org{font-size:12.5px;color:#D8CFF5;letter-spacing:.06em}
+.app-head .name{font-size:25px;font-weight:800;margin-top:1px}
+.app-head .tag{font-size:14px;color:#EDE9FA;margin-top:3px}
+.head-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.head-logo{height:56px;width:auto;flex:none}
+.head-banner{height:56px;width:auto;border-radius:8px;background:#fff;flex:none}
+.screen{flex:1;overflow-y:auto;padding:14px 16px 18px;display:none}.screen.active{display:block}
+.sec-title{font-size:19px;font-weight:800;color:#2A1757;margin:6px 0 10px}
+.sec-title small{font-size:13px;color:#5a5570;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:#F1EEFA;color:#2A1757;font-size:15px;font-weight:700;padding:8px 15px;border-radius:999px;border:1px solid #CFC6EC;cursor:pointer;font-family:inherit}
+.chip.on{background:#2A1757;color:#fff}
+.card{border:1.5px solid #CFC6EC;border-radius:16px;padding:14px;margin-bottom:12px}
+.card.bunka{border-color:#E3C98A}
+.card-top{display:flex;gap:11px;align-items:center}
+.date{background:#2A1757;color:#fff;border-radius:12px;text-align:center;padding:7px 9px;min-width:60px}
+.date.bunka{background:#8A6D1F}.date .m{font-size:12px}.date .d{font-size:25px;font-weight:800;line-height:1.05}.date .w{font-size:12px}
+.card h3{font-size:18.5px;line-height:1.35}.card .sub{font-size:15px;color:#333;margin-top:1px}
+.meta{font-size:15.5px;line-height:1.6;margin-top:9px}.meta .note{font-size:13.5px;color:#5a5570}
+.src{font-size:12.5px;color:#2A1757;background:#F1EEFA;border-radius:8px;padding:5px 9px;margin-top:8px}
+.src.bunka{color:#6B5510;background:#FBF3D9}
+.btns{display:flex;gap:7px;margin-top:11px}
+.btn{flex:1;text-align:center;font-size:14.5px;font-weight:700;padding:11px 2px;border-radius:10px;cursor:pointer;text-decoration:none;border:1.5px solid #2A1757;color:#2A1757;background:#fff;font-family:inherit}
+.btn.primary{background:#2A1757;color:#fff}
+.linkbtns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.linkbtn{display:block;text-align:center;font-size:15px;font-weight:700;padding:13px 10px;border-radius:10px;text-decoration:none;border:1.5px solid #2A1757;color:#2A1757;background:#fff}
+.report{background:#F7F6FB;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.65;margin-bottom:10px}
+.manners{background:#F1EEFA;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.65;margin-bottom:10px}.manners b{color:#2A1757}
+.join-note{font-size:13.5px;color:#5a5570;line-height:1.6;margin-top:10px}
+.nav{display:flex;border-top:1.5px solid #E4E0F2;background:#FBFAFE}
+.nav button{flex:1;background:none;border:none;padding:12px 2px;font-size:14px;font-weight:600;color:#5a5570;cursor:pointer;font-family:inherit}
+.nav button.on{color:#2A1757;font-weight:800;box-shadow:inset 0 3px 0 #2A1757}
+.back{background:none;border:none;color:#2A1757;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0 10px;font-family:inherit}
+.detail h3{font-size:21px;color:#2A1757;line-height:1.4}.detail h4{font-size:16.5px;color:#2A1757;margin:15px 0 5px}
+.detail p,.detail li{font-size:15.5px;line-height:1.7}.detail ul{padding-left:20px}
+.q p.qtext{font-size:17.5px;font-weight:700;line-height:1.55;margin:8px 0 12px}
+.opt{display:block;width:100%;text-align:left;background:#F7F6FB;border:1.5px solid #CFC6EC;border-radius:12px;padding:14px;font-size:16.5px;font-weight:600;margin-bottom:9px;cursor:pointer;font-family:inherit;color:#1e1a2e}
+.prog{font-size:13px;color:#5a5570}
+label.fl{display:block;font-size:15px;font-weight:700;margin:12px 0 5px}
+input.fi,textarea.fi,select.fi{width:100%;font-size:16px;padding:11px;border:1.5px solid #CFC6EC;border-radius:10px;font-family:inherit}
+.submit{width:100%;background:#2A1757;color:#fff;border:none;font-size:16.5px;font-weight:800;padding:13px;border-radius:11px;margin-top:14px;cursor:pointer;font-family:inherit}
+.ok{background:#E9F5EC;border:1.5px solid #B9DCC2;color:#1F6B35;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6;margin-top:12px;display:none}
+.purpose{background:#F7F6FB;border-radius:14px;padding:14px;font-size:15px;line-height:1.75}
+a.ext{color:#2A1757;font-weight:700}
+.linkcard{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #E4DEF6;border-radius:14px;padding:13px 14px;margin-top:10px;text-decoration:none;color:var(--ink)}
+.linkcard .ic{font-size:27px;flex:none}
+.linkcard .t{font-size:16.5px;font-weight:700}
+.linkcard .d{font-size:13px;color:#5a5570}
+.linkcard .arr{margin-left:auto;color:#2A1757;font-weight:700;font-size:19px;flex:none}
+.rep-cta{display:block;width:100%;text-align:left;background:#2A1757;color:#fff;border:none;border-radius:14px;padding:14px;font-family:inherit;cursor:pointer;margin-top:10px}
+.rep-cta .t{font-size:18px;font-weight:800}
+.rep-cta .d{font-size:13.5px;color:#EDE9FA}
+</style></head>
+<body><div class="wrap" style="max-width:430px;padding:0">
+<div class="phone">
+<a class="demo-bar" href="install.html">📱 ホーム画面に追加すると、アプリのように使えます<span class="db-cta">追加方法はこちら ›</span></a>
+<div class="app-head"><div class="head-row"><img class="head-logo" src="logo.png" alt="明治大学元父母の会ロゴ"><div><div class="org">明治大学元父母の会</div><div class="name">めいじ応援ナビ</div></div><img class="head-banner" src="banner.png" alt="つながる想い、広がる Meiji"></div><div class="tag">明治はひとつ ― 学生の応援・鑑賞は、ここひとつで</div></div>
 
-  /* ---------- hero (app cover) ---------- */
-  .hero{
-    background:
-      radial-gradient(560px 300px at 85% -60px, rgba(201,168,106,.28), transparent 65%),
-      linear-gradient(165deg,var(--shikon-deep) 0%,var(--shikon) 55%,var(--shikon-2) 100%);
-    color:#fff;
-    padding:22px 18px 28px;
-    position:relative;
-    overflow:hidden;
-    text-align:center;
-  }
-  .hero::before,.hero::after{
-    content:"";position:absolute;border-radius:50%;
-    border:2px solid rgba(255,255,255,.07);pointer-events:none;
-  }
-  .hero::before{width:340px;height:340px;inset:-190px auto auto -130px}
-  .hero::after{width:420px;height:420px;inset:auto -210px -270px auto}
-  .hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:1}
-  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .org{font-size:.82rem;letter-spacing:.08em;opacity:.88;font-weight:500;margin:0;text-align:left}
-  .org b{font-weight:700}
-  .hero-badge{
-    flex:none;font-size:.76rem;font-weight:700;letter-spacing:.1em;color:var(--gold);
-    border:1px solid rgba(201,168,106,.65);border-radius:999px;padding:4px 12px;
-  }
-  .hero-kicker{
-    margin:22px 0 0;font-size:clamp(.72rem,3.4vw,.84rem);font-weight:700;letter-spacing:.1em;color:var(--gold);white-space:nowrap;
-  }
-  h1{
-    font-family:"Noto Serif JP",serif;
-    font-size:clamp(2.05rem,9.4vw,3.55rem);
-    line-height:1.3;font-weight:900;margin:.18em 0 .35em;letter-spacing:.02em;
-  }
-  .hero-lead{font-size:.96rem;opacity:.94;margin:0 auto;max-width:33em}
+<section class="screen active" id="scr-home">
+<div class="sec-title">Mファンの入口 <small>リンク集</small><small style="float:right;color:#999;font-weight:normal">v30</small></div>
+<a class="linkcard" href="https://sites.google.com/view/motofubonokai" target="_blank" rel="noopener"><span class="ic">🏠</span><span><span class="t">ファンサイト（ホームページ）</span><br><span class="d">元父母の会 応援お役立ちファンサイト</span></span><span class="arr">›</span></a>
+<a class="linkcard" href="https://www.instagram.com/meiji_motofubo/" target="_blank" rel="noopener"><span class="ic">📖</span><span><span class="t">紫紺の言の葉</span><br><span class="d">毎日の言葉を公式Instagramで配信中</span></span><span class="arr">›</span></a>
+<a class="linkcard" href="https://sites.google.com/view/motofubonokai/2-2" target="_blank" rel="noopener"><span class="ic">💬</span><span><span class="t">AIコンシェルジュ「文化の潮3.0」</span><br><span class="d">AI相談室と今後の予定はこちら</span></span><span class="arr">›</span></a>
+<a class="linkcard" id="rugby-app-card" href="https://muse.ai/s/ming-zhi-ragubiying-yuan-apuri-vh6xdc9oaxrxkx0/LwiXf6h6sEUoWiYXMqwTHtI2gQufCbO6h4ASG4E79aM" target="_blank" rel="noopener"><span class="ic">🏉</span><span><span class="t">明治ラグビー応援アプリ</span><br><span class="d">明早戦から大学選手権まで（1月末までの期間限定）</span></span><span class="arr">›</span></a>
+<script>(function(){var el=document.getElementById('rugby-app-card');if(!el)return;var today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tokyo'});if(today>'2027-01-31'){el.style.display='none';}})();</script>
+<a class="linkcard" id="soccer-app-card" href="https://meiji-culture.github.io/meiji-soccer-app/" target="_blank" rel="noopener"><span class="ic">⚽</span><span><span class="t">サッカー部 決勝 応援ガイド</span><br><span class="d">12月19日（土）12:00 対 関西学院大学・駒沢（期間限定）</span></span><span class="arr">›</span></a>
+<script>(function(){var el=document.getElementById('soccer-app-card');if(!el)return;var today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tokyo'});if(today>'2026-12-19'){el.style.display='none';}})();</script>
+<div class="sec-title">今週の応援 <small id="ev-range">読み込み中…</small></div>
+<div class="chips">
+<button class="chip on" onclick="filterEv('all',this)">すべて</button>
+<button class="chip" onclick="filterEv('sports',this)">スポーツ</button>
+<button class="chip" onclick="filterEv('bunka',this)">文化系</button>
+</div>
+<div id="evlist"></div>
+<div class="sec-title" style="margin-top:16px">行ってきたよ <small>Mファンリポート</small></div>
+<div class="report"><b>最新のMファンリポート</b><br>・12月6日 ラグビー明早戦<br>・12月1日 アンバサダー福岡<br>・11月28日 サッカー部インカレ初戦<br>・11月28日 自転車部シーズン報告会</div>
+<a class="linkcard" href="https://sites.google.com/view/motofubonokai/m%E3%83%95%E3%82%A1%E3%83%B3%E3%83%AA%E3%83%9D%E3%83%BC%E3%83%88" target="_blank" rel="noopener"><span class="ic">📖</span><span><span class="t">Mファンリポート一覧を見る</span><br><span class="d">全国の会員さんの応援リポート</span></span><span class="arr">›</span></a>
+<button class="rep-cta" onclick="show('report')"><span class="t">📣 Mファンリポート書いてね</span><br><span class="d">行った応援の感想を、みんなで共有しましょう</span></button>
+<div class="manners"><b>今月の品位ある応援</b><br>勝敗にかかわらず、両チームへ拍手を。相手チームの好プレーにも拍手を送るのが、明治の応援です。</div>
+<button class="btn primary" style="width:100%" onclick="show('about')">入会・寄付について見る（月額380円〜）</button>
+<p class="join-note">このアプリはログイン不要です。名前や連絡先など、個人情報は集めません。</p>
+</section>
 
-  /* M trajectory + rotating ball */
-  .m-visual{display:block;width:min(560px,100%);height:auto;margin:4px auto 0}
-  .m-under{fill:none;stroke:rgba(255,255,255,.22);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 11}
-  .m-line{
-    fill:none;stroke:var(--gold);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:100;stroke-dashoffset:100;opacity:0;
-    animation:m-draw 7.5s ease-in-out infinite;
-  }
-  .ball-float{animation:ball-float 5s ease-in-out infinite alternate}
-  .ball-spin{transform-box:fill-box;transform-origin:center;animation:ball-spin 16s linear infinite}
-  @keyframes m-draw{
-    0%{stroke-dashoffset:100;opacity:0}
-    10%{opacity:1}
-    55%{stroke-dashoffset:0;opacity:1}
-    86%{stroke-dashoffset:0;opacity:1}
-    100%{stroke-dashoffset:0;opacity:0}
-  }
-  @keyframes ball-spin{to{transform:rotate(360deg)}}
-  @keyframes ball-float{from{transform:translateY(0)}to{transform:translateY(-6px)}}
-  @media (prefers-reduced-motion: reduce){
-    .m-line{animation:none;stroke-dashoffset:0;opacity:1}
-    .ball-float,.ball-spin{animation:none}
-    html{scroll-behavior:auto}
-  }
+<section class="screen detail" id="scr-detail">
+<button class="back" onclick="show('home')">← 今週の応援に戻る</button>
+<div id="detail-body"></div>
+</section>
 
-  /* VS card */
-  .vs-card{
-    margin-top:8px;background:rgba(255,255,255,.08);
-    border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:18px 14px 16px;
-  }
-  .vs-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
-  .vs-team{font-size:clamp(1.35rem,6.2vw,1.95rem);font-weight:900;letter-spacing:.03em}
-  .vs-mark{
-    flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
-    background:var(--gold);color:#241733;font-size:.82rem;font-weight:900;letter-spacing:.04em;
-  }
-  .vs-meta{margin:12px 0 0;font-size:.95rem;line-height:1.65}
-  .vs-meta strong{display:block;font-size:clamp(1.15rem,5.6vw,1.45rem);font-weight:900}
-  .vs-year{display:block;font-size:.8rem;font-weight:700;letter-spacing:.18em;color:var(--gold)}
-  .vs-meta .kick{font-size:.78em;font-weight:700}
-  .vs-fee{
-    display:inline-block;margin:10px 0 0;font-size:.84rem;font-weight:700;
-    border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px;background:rgba(255,255,255,.07);
-  }
+<section class="screen" id="scr-help">
+<div class="sec-title">あなたに合った応援 <small>お助け</small></div>
+<div id="quiz"></div>
+</section>
+<section class="screen" id="scr-report">
+<div class="sec-title">行ってきたよ <small>Mファンリポート</small></div>
+<div class="report"><b>最新のMファンリポート</b><br>・12月6日 ラグビー明早戦<br>・12月1日 アンバサダー福岡<br>・11月28日 サッカー部インカレ初戦<br>・11月28日 自転車部シーズン報告会</div>
+<a class="linkcard" href="https://sites.google.com/view/motofubonokai/m%E3%83%95%E3%82%A1%E3%83%B3%E3%83%AA%E3%83%9D%E3%83%BC%E3%83%88" target="_blank" rel="noopener"><span class="ic">📖</span><span><span class="t">Mファンリポート一覧を見る</span><br><span class="d">全国の会員さんの応援リポート</span></span><span class="arr">›</span></a>
+<div class="report"><b>表示例 ― 投稿のイメージです</b><br>初めて落語研究会の二人会へ。90分あっという間で、学生さんの噺に大笑いしました。次は友人を誘って行きます。（ニックネーム投稿の表示例）</div>
+<div class="sec-title" style="margin-top:14px">Mファンリポートを書く</div>
+<p style="font-size:14px;color:#5a5570;line-height:1.6">ニックネームで投稿できます。本名や連絡先は不要です。内容は公開前に運営が確認します。写真の位置情報は自動で除かれます。</p>
+<label class="fl">ニックネーム</label>
+<input class="fi" id="rp-name" placeholder="例）紫紺ファン">
+<label class="fl">行ったイベント</label>
+<select class="fi" id="rp-ev">
+<option>（予定を読み込むと、ここに表示されます）</option>
+</select>
+<label class="fl">感想（ひとこと）</label>
+<textarea class="fi" id="rp-text" rows="3" placeholder="会場の様子や、学生への応援メッセージをどうぞ"></textarea>
+<label class="fl">写真を選ぶ（投稿機能は準備中のため、現在は送信できません）</label>
+<input class="fi" type="file" accept="image/*">
+<button class="submit" onclick="document.getElementById('rp-ok').style.display='block'">内容を確認する</button>
+<div class="ok" id="rp-ok">ありがとうございます。投稿機能は現在準備中のため、この内容は送信されません。<br>リポートは当面、ファンサイトのMファンリポートへお寄せください。公開前に運営が確認します。</div>
+</section>
 
-  /* countdown */
-  .countdown{margin-top:18px}
-  .countdown .label{font-size:.8rem;font-weight:700;letter-spacing:.22em;color:var(--gold)}
-  .cd-nums{display:flex;justify-content:center;gap:8px;margin-top:8px}
-  .cd-cell{
-    flex:1 1 0;max-width:96px;background:rgba(0,0,0,.26);
-    border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:9px 2px 7px;
-  }
-  .cd-cell b{display:block;font-size:clamp(1.7rem,7.5vw,2.3rem);line-height:1.15;font-variant-numeric:tabular-nums;font-weight:900}
-  .cd-cell span{font-size:.72rem;font-weight:700;opacity:.82}
-  .cd-done{font-size:1.22rem;font-weight:900;color:var(--gold);padding:10px 0 2px}
+<section class="screen" id="scr-about">
+<div class="sec-title">会について</div>
+<p style="font-size:16px;font-weight:700;line-height:1.6">「めいじ応援ナビ」は、Mファンのためのワンストップアプリです。応援の予定も、ファンサイトも、紫紺の言の葉も、AIコンシェルジュも、ここから行けます。</p>
+<div class="purpose">私たち明治大学元父母の会は、大学および父母会の発展・向上に寄与し、明大生を支え応援します。そしてそのことを通じ、私たち元父母自身が心身ともに健康でかつ社会的に幸福でより充実した生活を送ることを目的とします。<br><span style="font-size:12.5px;color:#5a5570">（明治大学公式ページ「元父母の会」より）</span></div>
+<div class="sec-title" style="margin-top:16px">入会・寄付</div>
+<p style="font-size:15px;line-height:1.7">入会は、専用寄付サイトでの月額寄付（380円以上）のお申し込みをもって会員となります。寄付金は明治大学連合父母会奨学基金に組み入れられ、学生への奨学金に活用されます。2025年度の実績は 1,193,179円・1,340件です。</p>
+<a class="btn primary" style="display:block;margin-top:12px" href="https://www.meiji.ac.jp/fubokai/old.html" target="_blank" rel="noopener">大学公式ページで入会方法を見る</a>
+<div class="sec-title" style="margin-top:16px">安心について</div>
+<p style="font-size:15px;line-height:1.7">このアプリは個人情報を集めません。ログインも不要です。会員情報や寄付の情報は扱わず、入会・寄付は大学の公式サイトで行います。</p>
+<a class="btn" style="display:block;margin-top:12px" href="https://www.instagram.com/meiji_motofubo/" target="_blank" rel="noopener">公式Instagram @meiji_motofubo を見る</a>
+</section>
 
-  /* action buttons */
-  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;text-align:left}
-  .action{
-    display:flex;align-items:center;gap:11px;min-height:62px;
-    border-radius:16px;padding:11px 14px;text-decoration:none;font-weight:800;font-size:1rem;line-height:1.35;
-  }
-  .action svg{width:23px;height:23px;flex:none}
-  .action small{display:block;font-size:.76rem;font-weight:500;opacity:.85;margin-top:1px}
-  .action.primary{background:var(--gold);color:#241733}
-  .action.solid{background:#fff;color:var(--shikon)}
-  .action.wide{
-    grid-column:1/-1;justify-content:center;text-align:center;min-height:56px;
-    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.38);color:#fff;
-  }
-  .action.wide small{display:inline;margin:0 0 0 8px}
-  .hero-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
-  .hero-nav a{
-    display:inline-flex;align-items:center;min-height:40px;padding:6px 15px;
-    border:1px solid rgba(255,255,255,.32);border-radius:999px;
-    font-size:.85rem;font-weight:700;text-decoration:none;color:#fff;
-  }
-  .hero-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:20px}
-  .hero-facts span{
-    border:1px solid rgba(255,255,255,.28);
-    border-radius:999px;padding:4px 11px;font-size:.76rem;font-weight:500;background:rgba(255,255,255,.06);
-  }
-  h2[id]{scroll-margin-top:18px}
-
-  main{max-width:760px;margin:0 auto;padding:18px 14px 8px}
-  section{margin:0 0 26px}
-  h2{
-    font-size:1.12rem;font-weight:900;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:.02em;
-  }
-  h2::before{content:"";width:5px;height:1.15em;background:var(--shikon);border-radius:3px;flex:none}
-  @media (prefers-color-scheme: dark){ h2::before{background:var(--gold)} }
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:18px 16px;box-shadow:0 2px 10px rgba(43,10,74,.06);
-  }
-  p{margin:0 0 .8em}
-  p:last-child{margin-bottom:0}
-  .small{font-size:.86rem;color:var(--muted)}
-
-  /* ---------- next match ---------- */
-  .match-card{
-    background:var(--card);border:2px solid var(--shikon);border-radius:18px;overflow:hidden;
-    box-shadow:0 6px 22px rgba(43,10,74,.14);
-  }
-  @media (prefers-color-scheme: dark){ .match-card{border-color:var(--gold)} }
-  .match-head{
-    background:var(--shikon);color:#fff;padding:12px 16px;
-    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-  }
-  .match-head .stage{font-weight:900;font-size:1.05rem;letter-spacing:.06em}
-  .match-head .fee{font-size:.82rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 10px}
-  .match-body{padding:18px 16px 16px;text-align:center}
-  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .btn{
-    flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    text-decoration:none;font-weight:700;font-size:.95rem;border-radius:12px;padding:12px 14px;
-    border:1.5px solid var(--shikon);color:var(--shikon);background:var(--card);
-  }
-  .btn.primary{background:var(--shikon);color:#fff}
-  @media (prefers-color-scheme: dark){
-    .btn{border-color:var(--gold);color:var(--ink)}
-    .btn.primary{background:var(--gold);color:#241733;border-color:var(--gold)}
-  }
-  .btn svg{width:18px;height:18px;flex:none}
-
-  /* ---------- results ---------- */
-  .results{list-style:none;margin:0;padding:0}
-  .results li{
-    display:flex;align-items:baseline;gap:12px;padding:11px 2px;border-bottom:1px dashed var(--line);
-  }
-  .results li:last-child{border-bottom:none}
-  .results .round{flex:none;width:6.2em;font-size:.8rem;font-weight:700;color:var(--muted)}
-  .results .score{font-weight:900;font-size:1.12rem;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .results .opp{font-weight:700}
-  .results .opp small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
-  .badge-note{
-    margin-top:12px;background:var(--accent-bg);border-radius:10px;padding:10px 14px;
-    font-weight:700;text-align:center;font-size:.95rem;
-  }
-
-  /* ---------- records ---------- */
-  .rec-grid{display:grid;grid-template-columns:1fr;gap:14px}
-  @media (min-width:620px){ .rec-grid{grid-template-columns:1fr 1fr} }
-  .rec h3{margin:0 0 8px;font-size:.95rem;font-weight:900;letter-spacing:.06em}
-  .rec ul{list-style:none;margin:0;padding:0}
-  .rec li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
-  .rec li:last-child{border-bottom:none}
-  .rec .who{font-weight:700;font-size:.95rem}
-  .rec .who small{display:block;font-weight:500;color:var(--muted);font-size:.76rem}
-  .rec .num{font-weight:900;font-size:1.05rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .streak{margin-top:10px;font-size:.85rem;color:var(--muted)}
-  .streak b{color:var(--ink)}
-
-  /* ---------- conditional ---------- */
-  .cond li{margin-bottom:.6em}
-  .cond li:last-child{margin-bottom:0}
-  .cond .when{font-weight:900}
-  .cond-note{font-weight:900;color:var(--shikon)}
-  @media (prefers-color-scheme: dark){ .cond-note{color:var(--gold)} }
-
-  /* ---------- closing / footer ---------- */
-  .closing{
-    background:var(--shikon);color:#fff;border-radius:16px;text-align:center;padding:26px 18px;
-  }
-  .closing .phrase{font-family:"Noto Serif JP",serif;font-size:clamp(1.25rem,5vw,1.6rem);font-weight:900;margin:0 0 6px}
-  .closing p{opacity:.88;font-size:.9rem}
-  .links{display:grid;grid-template-columns:1fr;gap:10px}
-  @media (min-width:560px){ .links{grid-template-columns:1fr 1fr} }
-  .link-card{
-    display:flex;align-items:center;gap:12px;text-decoration:none;
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:56px;
-  }
-  .link-card .t{font-weight:700;font-size:.95rem;line-height:1.45}
-  .link-card .t small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
-  .link-card .arrow{margin-left:auto;font-weight:900;color:var(--muted)}
-  footer{max-width:760px;margin:0 auto;padding:4px 18px 30px}
-  .disclaimer{font-size:.78rem;color:var(--muted);line-height:1.7}
-</style>
-</head>
-<body>
-
-<header class="hero">
-  <div class="hero-inner">
-    <div class="hero-top">
-      <p class="org">明治大学元父母の会</p>
-      <span class="hero-badge">応援ガイド</span>
-    </div>
-    <p class="hero-kicker">全日本大学サッカー選手権大会（インカレ）決勝</p>
-    <h1>大会の締めくくり、決勝へ</h1>
-    <p class="hero-lead">準決勝は早稲田大学に1―0。前半23分の熊谷空大選手の得点を、最後まで守り抜きました。早稲田大学の学生たちにも、敬意と感謝を。次は大会の締めくくり、決勝です。</p>
-
-    <svg class="m-visual" viewBox="0 0 640 160" aria-hidden="true" focusable="false">
-      <path class="m-under" d="M36 124 L176 40 L308 108 L440 40 L556 116"/>
-      <path class="m-line" pathLength="100" d="M36 124 L176 40 L308 108 L440 40 L556 116"/>
-      <circle cx="36" cy="124" r="5" fill="#c9a86a"/>
-      <g class="ball-float"><g transform="translate(556 116)">
-          <circle r="30" fill="#ffffff"/>
-          <clipPath id="ballClip"><circle r="30"/></clipPath>
-          <g class="ball-spin" clip-path="url(#ballClip)"><polygon points="24.7,-17.9 14.1,-14.4 7.5,-23.5 14.1,-32.5 24.7,-29.0" fill="#2b0a4a"/><polygon points="24.6,18.0 18.1,9.0 24.6,-0.1 35.3,3.4 35.3,14.5" fill="#2b0a4a"/><polygon points="-9.5,29.0 -2.9,20.0 7.7,23.4 7.7,34.6 -2.9,38.0" fill="#2b0a4a"/><polygon points="-30.5,-0.1 -19.9,3.4 -19.9,14.5 -30.5,18.0 -37.1,9.0" fill="#2b0a4a"/><polygon points="-9.4,-29.0 -9.4,-17.9 -20.0,-14.4 -26.5,-23.5 -20.0,-32.5" fill="#2b0a4a"/><line x1="0.0" y1="-11.5" x2="0.0" y2="-30.0" stroke="#2b0a4a" stroke-width="2.4"/><line x1="10.9" y1="-3.6" x2="28.5" y2="-9.3" stroke="#2b0a4a" stroke-width="2.4"/><line x1="6.8" y1="9.3" x2="17.6" y2="24.3" stroke="#2b0a4a" stroke-width="2.4"/><line x1="-6.8" y1="9.3" x2="-17.6" y2="24.3" stroke="#2b0a4a" stroke-width="2.4"/><line x1="-10.9" y1="-3.6" x2="-28.5" y2="-9.3" stroke="#2b0a4a" stroke-width="2.4"/><polygon points="0.0,-11.5 10.9,-3.6 6.8,9.3 -6.8,9.3 -10.9,-3.6" fill="#2b0a4a"/></g>
-          <circle r="30" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
-        </g></g>
-    </svg>
-
-    <div class="vs-card">
-      <div class="vs-row">
-        <span class="vs-team">明治大学</span>
-        <span class="vs-mark">VS</span>
-        <span class="vs-team">関西学院大学</span>
-      </div>
-      <p class="vs-meta"><span class="vs-year">2026年</span><strong>12月19日（土）12:00 <span class="kick">kick off</span></strong>駒沢オリンピック公園総合運動場陸上競技場（東京都世田谷区）</p>
-      <p class="vs-fee">一般 2,000円／高校生以下無料</p>
-    </div>
-
-    <div class="countdown" role="timer" aria-label="キックオフまでのカウントダウン">
-      <div class="label">キックオフまで</div>
-      <div class="cd-nums" id="cdNums">
-        <div class="cd-cell"><b id="cdD">―</b><span>日</span></div>
-        <div class="cd-cell"><b id="cdH">―</b><span>時間</span></div>
-        <div class="cd-cell"><b id="cdM">―</b><span>分</span></div>
-        <div class="cd-cell"><b id="cdS">―</b><span>秒</span></div>
-      </div>
-      <div class="cd-done" id="cdDone" hidden>本日 12:00 キックオフです</div>
-    </div>
-
-    <nav class="hero-actions" aria-label="応援メニュー">
-      <a class="action primary" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%92%E6%B2%A2%E3%82%AA%E3%83%AA%E3%83%B3%E3%83%94%E3%83%83%E3%82%AF%E5%85%AC%E5%9C%92%E7%B7%8F%E5%90%88%E9%81%8B%E5%8B%95%E5%A0%B4%E9%99%B8%E4%B8%8A%E7%AB%B6%E6%8A%80%E5%A0%B4" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>会場の地図<small>会場までの道案内</small></span>
-      </a>
-      <a class="action solid" href="https://www.youtube.com/@JUFA_Japan/streams" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
-        <span>配信で応援<small>JUFA公式YouTube</small></span>
-      </a>
-      <a class="action wide" href="#results">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M5 9h14M5 14h9"/><path d="m15 17 3 3 3-3"/></svg>
-        <span>ここまでの結果へ<small>予選から全勝</small></span>
-      </a>
-    </nav>
-
-    <nav class="hero-nav" aria-label="ページ内メニュー">
-      <a href="#records">ここまでの記録</a>
-      <a href="#next-rounds">決勝の対戦相手について</a>
-      <a href="#links">関連リンク</a>
-    </nav>
-
-    <div class="hero-facts">
-      <span>関東地区 第8代表</span>
-      <span>17年連続 25回目の出場</span>
-      <span>過去4度の優勝（1958／2009／2019／2023）</span>
-      <span>ここまで全勝</span>
-      <span>3大会ぶりの決勝</span>
-    </div>
-  </div>
-</header>
-
-<main>
-
-  <!-- 次の試合 -->
-  <section aria-labelledby="next-match">
-    <h2 id="next-match">次の試合 ― 決勝</h2>
-    <div class="match-card">
-      <div class="match-head">
-        <span class="stage">決勝 ― 大会の締めくくりの一戦</span>
-        <span class="fee">一般 2,000円／高校生以下無料</span>
-      </div>
-      <div class="match-body">
-        <p style="font-weight:700">行ける人は駒沢へ。行けない人は配信で、同じ時間に。</p>
-        <p class="small" style="margin-top:6px">高校生以下は無料です（身分証明書の提示が必要）。</p>
-        <div class="btn-row">
-          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%92%E6%B2%A2%E3%82%AA%E3%83%AA%E3%83%B3%E3%83%94%E3%83%83%E3%82%AF%E5%85%AC%E5%9C%92%E7%B7%8F%E5%90%88%E9%81%8B%E5%8B%95%E5%A0%B4%E9%99%B8%E4%B8%8A%E7%AB%B6%E6%8A%80%E5%A0%B4" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            会場を地図で開く
-          </a>
-        </div>
-        <p class="small" style="margin-top:16px">全日本大学サッカー連盟（JUFA）の公式YouTubeチャンネルで、全試合がライブ配信されます（実況や得点者の表示はありません）。</p>
-        <div class="btn-row">
-          <a class="btn" href="https://www.youtube.com/@JUFA_Japan/streams" target="_blank" rel="noopener">JUFA公式YouTube配信を見る</a>
-        </div>
-        <p class="small" style="margin-top:12px">サッカーは、最初はボールとゴールだけ見れば大丈夫。初めての観戦にもおすすめです。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ここまでの結果 -->
-  <section aria-labelledby="results">
-    <h2 id="results">ここまでの結果</h2>
-    <div class="card">
-      <ul class="results">
-        <li>
-          <span class="round">予選ラウンド</span>
-          <span class="score">7 ― 1</span>
-          <span class="opp">高松大学<small>四国地区 第1代表</small></span>
-        </li>
-        <li>
-          <span class="round">第1節</span>
-          <span class="score">2 ― 1</span>
-          <span class="opp">国士舘大学<small>関東地区 第1代表</small></span>
-        </li>
-        <li>
-          <span class="round">第2節</span>
-          <span class="score">2 ― 1</span>
-          <span class="opp">関西学院大学<small>関西地区 第2代表</small></span>
-        </li>
-        <li>
-          <span class="round">第3節</span>
-          <span class="score">3 ― 0</span>
-          <span class="opp">新潟医療福祉大学<small>北信越地区 第1代表</small></span>
-        </li>
-        <li>
-          <span class="round">準々決勝</span>
-          <span class="score">2 ― 0</span>
-          <span class="opp">常葉大学<small>延長後半に宇水聖凌、終了間際に近野伸大が得点</small></span>
-        </li>
-        <li>
-          <span class="round">準決勝</span>
-          <span class="score">1 ― 0</span>
-          <span class="opp">早稲田大学<small>前半23分に熊谷空大が得点</small></span>
-        </li>
-      </ul>
-      <p class="badge-note">予選から準決勝まで ― ここまで全勝</p>
-    </div>
-  </section>
-
-  <!-- 記録 -->
-  <section aria-labelledby="records">
-    <h2 id="records">ここまでの記録</h2>
-    <div class="rec-grid">
-      <div class="card rec">
-        <h3>得点</h3>
-        <ul>
-          <li><span class="who">前澤 拓城<small>FW 9 ・ 4年</small></span><span class="num">4得点</span></li>
-          <li><span class="who">久保原 心優<small>FW 29 ・ 2年</small></span><span class="num">3得点</span></li>
-          <li><span class="who">宇水 聖凌<small>MF 10 ・ 4年</small></span><span class="num">4得点</span></li>
-          <li><span class="who">小澤 晴樹<small>DF 3 ・ 4年</small></span><span class="num">2得点</span></li>
-          <li><span class="who">坂上 輝<small>MF 11 ・ 4年</small></span><span class="num">1得点</span></li>
-          <li><span class="who">山端 寧生<small>法 ・ 2年</small></span><span class="num">1得点</span></li>
-          <li><span class="who">近野 伸大</span><span class="num">1得点</span></li>
-          <li><span class="who">熊谷 空大<small>MF ・ 3年</small></span><span class="num">1得点</span></li>
-        </ul>
-        <p class="streak">準決勝までの記録です。準決勝では前半23分の熊谷空大の得点を守り抜きました。</p>
-      </div>
-      <div class="card rec">
-        <h3>アシスト（グループステージ終了時点）</h3>
-        <ul>
-          <li><span class="who">久保原 心優<small>FW 29 ・ 2年</small></span><span class="num">3</span></li>
-          <li><span class="who">坂上 輝<small>MF 11 ・ 4年</small></span><span class="num">2</span></li>
-          <li><span class="who">内山 開翔<small>DF 12 ・ 3年</small></span><span class="num">2</span></li>
-          <li><span class="who">宇水 聖凌<small>MF 10 ・ 4年</small></span><span class="num">1</span></li>
-          <li><span class="who">石井 陽<small>MF 14 ・ 2年</small></span><span class="num">1</span></li>
-          <li><span class="who">桒原 陸人<small>DF 6 ・ 2年</small></span><span class="num">1</span></li>
-          <li><span class="who">小澤 晴樹<small>DF 3 ・ 4年</small></span><span class="num">1</span></li>
-        </ul>
-        <p class="streak">アシストはグループステージ終了時点の記録です。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 決勝の対戦相手について -->
-  <section aria-labelledby="next-rounds">
-    <h2 id="next-rounds">決勝の対戦相手について</h2>
-    <div class="card">
-      <p>決勝の対戦相手は関西学院大学です。もう一方の準決勝で東洋大学に2―0で勝利しました。関西学院大学・東洋大学の学生たちにも、敬意と感謝を。</p>
-      <p class="small" style="margin-top:8px">決勝 ― 12月19日（土）12:00 kick off／駒沢オリンピック公園総合運動場陸上競技場（東京都世田谷区）</p>
-    </div>
-  </section>
-
-  <!-- リンク -->
-  <section aria-labelledby="links">
-    <h2 id="links">関連リンク</h2>
-    <div class="links">
-      <a class="link-card" href="https://www.instagram.com/meiji_motofubo/" target="_blank" rel="noopener">
-        <span class="t">元父母の会 公式Instagram<small>@meiji_motofubo</small></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="link-card" href="https://meiji-culture.github.io/meiji-navi/" target="_blank" rel="noopener">
-        <span class="t">めいじ応援ナビ<small>明治の応援情報をまとめたページ</small></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 締め -->
-  <section>
-    <div class="closing">
-      <p class="phrase">一戦一戦、学生を応援します</p>
-      <p>明治大学元父母の会</p>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <p class="disclaimer">※このページは大学公式のものではなく、明治大学元父母の会が独自に作った応援ガイドです。日時・会場は主催者の公式ページでもご確認ください。</p>
-</footer>
-
+<nav class="nav">
+<button class="on" id="nav-home" onclick="show('home')">ホーム</button>
+<button id="nav-help" onclick="show('help')">探す</button>
+<button id="nav-report" onclick="show('report')">行ってきたよ</button>
+<button id="nav-about" onclick="show('about')">会について</button>
+</nav>
+</div></div>
 <script>
-(function(){
-  // 2026-12-19 12:00 JST = 03:00 UTC
-  var target = Date.UTC(2026, 11, 19, 3, 0, 0);
-  var dEl=document.getElementById('cdD'), hEl=document.getElementById('cdH'),
-      mEl=document.getElementById('cdM'), sEl=document.getElementById('cdS'),
-      nums=document.getElementById('cdNums'), done=document.getElementById('cdDone');
-  function pad(n){ return (n<10?'0':'')+n; }
-  function tick(){
-    var diff = target - Date.now();
-    if(diff <= 0){
-      nums.style.display='none';
-      done.hidden=false;
-      return;
-    }
-    var sec = Math.floor(diff/1000);
-    var d = Math.floor(sec/86400);
-    var h = Math.floor(sec%86400/3600);
-    var m = Math.floor(sec%3600/60);
-    var s = sec%60;
-    dEl.textContent = d;
-    hEl.textContent = pad(h);
-    mEl.textContent = pad(m);
-    sEl.textContent = pad(s);
-    setTimeout(tick, 1000 - (Date.now()%1000) + 20);
+let EV=[];
+
+
+const FEED_URL='https://script.google.com/macros/s/AKfycbzg3rec1Wl70joEKs5RyuRd4TwpT6EuWBS04vEomlmmtbMDTyDcvqAwdoqlYecTY4Pl/exec';
+const WD=['日','月','火','水','木','金','土'];
+function parseExtra(x){
+ const o={url:'',hl:'',note:''};
+ if(!x) return o;
+ const um=x.match(/https?:\/\/[^\s）)]+/); if(um) o.url=um[0];
+ const hm=x.match(/（見どころ）([\s\S]*?)(（注意点）|（大会要項|$)/); if(hm) o.hl=hm[1].trim();
+ const nm=x.match(/（注意点）([\s\S]*?)(（大会要項|$)/); if(nm) o.note=nm[1].trim();
+ return o;
+}
+function mapFeed(r,i){
+ const [y,m,d]=r.startDate.split('-').map(Number);
+ const dt=new Date(y,m-1,d);
+ const w=WD[dt.getDay()];
+ const genre=(r.team.indexOf('体育会')>=0)?'sports':'bunka';
+ let area='other'; const ad=(r.address||'')+(r.venue||'');
+ const PREF={'北海道':'tohoku','青森県':'tohoku','岩手県':'tohoku','宮城県':'tohoku','秋田県':'tohoku','山形県':'tohoku','福島県':'tohoku','東京都':'kanto','神奈川県':'kanto','千葉県':'kanto','埼玉県':'kanto','茨城県':'kanto','栃木県':'kanto','群馬県':'kanto','新潟県':'chubu','富山県':'chubu','石川県':'chubu','福井県':'chubu','山梨県':'chubu','長野県':'chubu','岐阜県':'chubu','静岡県':'chubu','愛知県':'chubu','三重県':'chubu','大阪府':'kansai','京都府':'kansai','兵庫県':'kansai','奈良県':'kansai','和歌山県':'kansai','滋賀県':'kansai','広島県':'chushikoku','岡山県':'chushikoku','山口県':'chushikoku','鳥取県':'chushikoku','島根県':'chushikoku','香川県':'chushikoku','徳島県':'chushikoku','高知県':'chushikoku','愛媛県':'chushikoku','福岡県':'kyushu','佐賀県':'kyushu','長崎県':'kyushu','熊本県':'kyushu','大分県':'kyushu','宮崎県':'kyushu','鹿児島県':'kyushu','沖縄県':'kyushu'};
+ for(const p in PREF){ if(ad.indexOf(p)>=0){ area=PREF[p]; break; } }
+ if(area==='other'){
+  if(/河内長野/.test(ad)) area='kansai';
+  else if(/北海道|青森|岩手|宮城|秋田|山形|福島/.test(ad)) area='tohoku';
+  else if(/東京|神奈川|千葉|埼玉|茨城|栃木|群馬/.test(ad)) area='kanto';
+  else if(/大阪|京都|兵庫|奈良|和歌山|滋賀/.test(ad)) area='kansai';
+  else if(/新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重/.test(ad)) area='chubu';
+  else if(/広島|岡山|山口|鳥取|島根|香川|徳島|高知|愛媛/.test(ad)) area='chushikoku';
+  else if(/福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄/.test(ad)) area='kyushu';
+ }
+ const ex=parseExtra(r.extra);
+ let gcal='';
+ if(r.startTime){
+   const st=r.startTime.replace(':','')+'00';
+   const endD=new Date(dt.getTime()+2*3600*1000);
+   const ed=r.endDate? new Date(...r.endDate.split('-').map(Number)) : dt;
+   const endBase=(r.endDate&&r.endDate!==r.startDate)? ed : dt;
+   const ehm=new Date(endBase.getTime()+ (parseInt(r.startTime.slice(0,2))+2)*3600*1000 + parseInt(r.startTime.slice(3,5))*60000);
+   const f=n=>String(n).padStart(2,'0');
+   const df=(dd)=>`${dd.getFullYear()}${f(dd.getMonth()+1)}${f(dd.getDate())}`;
+   gcal=`${r.startDate.replace(/-/g,'')}T${st}/${df(ehm)}T${f(ehm.getHours())}${f(ehm.getMinutes())}00`;
+ } else {
+   const nd=new Date(dt.getTime()+86400000);
+   const f=n=>String(n).padStart(2,'0');
+   gcal=`${r.startDate.replace(/-/g,'')}/${nd.getFullYear()}${f(nd.getMonth()+1)}${f(nd.getDate())}`;
+ }
+ return {id:1000+i,genre:genre,d:`${m}/${d}`,day:String(d),w:w,time:r.startTime||'時刻未定',
+  team:r.team.replace(/^明治大学体育会/,'体育会'),title:r.title,opp:(r.endDate&&r.endDate!==r.startDate)?`〜${r.endDate.slice(5).replace('-','/')} まで`:'',
+  venue:r.venue||'会場未定',area:area,io:'',seat:'',
+  src:'出典：応援カレンダー（明治大学元父母の会）',
+  url:ex.url,meisupo:r.meisupo||'',standings:r.standings||'',standingsLabel:r.standingsLabel||'星取表・トーナメント表',timetable:r.timetable||'',hl:ex.hl||'',
+  manners:ex.note?[ex.note]:['相手チームの好プレーにも拍手を','会場の案内とルールに従って','周りの方への配慮を忘れずに'],
+  gcal:gcal,q:(r.venue||'')+' '+(r.address||'')};
+}
+async function loadFeed(){
+ try{
+  const res=await fetch(FEED_URL,{cache:'no-store'});
+  const data=await res.json();
+  const today=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+  const f=n=>String(n).padStart(2,'0');
+  const tstr=`${today.getFullYear()}-${f(today.getMonth()+1)}${''}-${f(today.getDate())}`.replace('-','-');
+  const seen=new Set(); const list=[];
+  (data.events||[]).forEach(r=>{
+   if(!r.startDate||r.startDate<tstr) return;
+   const k=[r.startDate,r.startTime,r.team,r.title,r.venue].join('|');
+   if(seen.has(k)) return; seen.add(k); list.push(r);
+  });
+  if(list.length){
+   EV=list.map(mapFeed);
+   const last=EV[EV.length-1];
+   document.getElementById('ev-range').textContent=`${EV[0].d}（${EV[0].w}）〜${last.d}（${last.w}）・${EV.length}件`;
+   const sel=document.getElementById('rp-ev');
+   sel.innerHTML=EV.slice(0,12).map(e=>`<option>${e.d} ${e.team} ${e.title}</option>`).join('');
+   renderEv('all');
+   return;
   }
-  tick();
-})();
+ }catch(e){ console.log('feed error',e); }
+ EV=[];
+ document.getElementById('ev-range').textContent='最新情報を取得できませんでした';
+ renderEv('all');
+}
+function show(id){
+document.querySelectorAll('.screen').forEach(e=>e.classList.remove('active'));
+document.getElementById('scr-'+id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
+const nb=document.getElementById('nav-'+id); if(nb) nb.classList.add('on');
+document.querySelectorAll('.screen.active')[0].scrollTop=0;
+if(id==='help'&&!quizStarted) startQuiz();
+}
+function cardHTML(e){
+const mon=e.d.split('/')[0]+'月';
+return `<div class="card ${e.genre}">
+<div class="card-top"><div class="date ${e.genre}"><div class="m">${mon}</div><div class="d">${e.day}</div><div class="w">(${e.w})</div></div>
+<div><h3>${e.team}</h3><div class="sub">${e.title}</div></div></div>
+<div class="meta">${e.time} 開始<br>${e.opp}<br>会場：${e.venue}</div>
+<div class="src ${e.genre}">${e.src}</div>
+<div class="btns">
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}">地図で見る</a>
+<a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(''+e.team+' '+e.title)}&dates=${e.gcal}&location=${encodeURIComponent(e.venue)}">カレンダーへ</a>
+<button class="btn primary" onclick="detail(${e.id})">見どころ</button>
+</div></div>`;
+}
+function renderEv(f){
+document.getElementById('evlist').innerHTML=EV.filter(e=>f==='all'||e.genre===f).map(cardHTML).join('');
+}
+function filterEv(f,el){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderEv(f);}
+function detail(id){
+const e=EV.find(x=>x.id===id);
+let hlHtml=e.hl;
+if(!hlHtml){
+ let mid='主催者の公式情報';
+ if(e.meisupo&&e.url) mid=`<a class="ext" href="${e.meisupo}" target="_blank" rel="noopener">明大スポーツ新聞部記事</a>や<a class="ext" href="${e.url}" target="_blank" rel="noopener">主催者の公式情報</a>`;
+ else if(e.meisupo) mid=`<a class="ext" href="${e.meisupo}" target="_blank" rel="noopener">明大スポーツ新聞部記事</a>`;
+ else if(e.url) mid=`<a class="ext" href="${e.url}" target="_blank" rel="noopener">主催者の公式情報</a>`;
+ hlHtml=`${mid}をご確認ください。`;
+}
+document.getElementById('detail-body').innerHTML=
+`<h3>${e.team} ― ${e.title}</h3>
+<p style="margin-top:8px">${e.d}（${e.w}）${e.time} 開始<br>${e.opp}<br>会場：${e.venue}</p>
+<h4>見どころ</h4><p>${hlHtml}</p>${(e.standings||e.timetable)?`<div class="linkbtns">${e.standings?`<a class="linkbtn" href="${e.standings}" target="_blank" rel="noopener">📊 現在の成績（${e.standingsLabel}）を見る</a>`:''}${e.timetable?`<a class="linkbtn" href="${e.timetable}" target="_blank" rel="noopener">🕐 種目スケジュール（タイムテーブル）を見る</a>`:''}</div>`:``}
+<h4>応援の作法（品位ある応援）</h4><ul>${e.manners.map(m=>'<li>'+m+'</li>').join('')}</ul>
+<h4>初めての方へ</h4><p>チケットや当日の案内は、下のリンク先でご確認ください。未定の項目は、未定のまま表示しています。</p>
+<div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}">地図で見る</a>
+<a class="btn primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(''+e.team+' '+e.title)}&dates=${e.gcal}&location=${encodeURIComponent(e.venue)}">カレンダーへ追加</a></div>
+${(e.url||e.meisupo)?`<div class="linkbtns">${e.url?`<a class="linkbtn" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a>`:''}${e.meisupo?`<a class="linkbtn" href="${e.meisupo}" target="_blank" rel="noopener">📰 明大スポーツ新聞部の${e.team.replace(/^明治大学体育会\s*/,'').replace(/^体育会\s*/,'').replace(/\s+）/g,'）').trim()}の最新記事を読む</a>`:''}</div>`:`<p class="join-note">${e.src}</p>`}`;
+show('detail');
+}
+renderEv('all');
+loadFeed();
 </script>
-</body>
-</html>
+<script>
+const QS=[
+{t:'どんな応援・鑑賞がお好みですか？',o:[['スポーツの応援','g','sports'],['文化系の公演・鑑賞','g','bunka'],['どちらでも','g','any']]},
+{t:'行きやすい地域はどちらですか？',o:[['北海道・東北','a','tohoku'],['関東（東京近郊）','a','kanto'],['中部・北陸','a','chubu'],['関西','a','kansai'],['中国・四国','a','chushikoku'],['九州・沖縄','a','kyushu'],['どこでもよい','a','any']]},
+{t:'行きやすいのはいつですか？',o:[['土曜日','d','sat'],['平日でもよい','d','weekday'],['いつでもよい','d','any']]},
+{t:'観戦・鑑賞のスタイルは？',o:[['座ってゆっくり観たい','s','sit'],['立って声援を送りたい','s','cheer'],['どちらでも','s','any']]},
+{t:'屋内・屋外のご希望は？',o:[['屋内がよい','io','in'],['屋外がよい','io','out'],['どちらでも','io','any']]}
+];
+let qi=0,ans={},quizStarted=false;
+function startQuiz(){quizStarted=true;qi=0;ans={};drawQ();}
+function drawQ(){
+ const qz=document.getElementById('quiz');
+ if(qi>=QS.length){result();return;}
+ const q=QS[qi];
+ qz.innerHTML=`<div class="prog">質問 ${qi+1} / ${QS.length}（あと${QS.length-qi}問）</div><div class="q"><p class="qtext">${q.t}</p>`+
+ q.o.map(o=>`<button class="opt" onclick="answer('${o[1]}','${o[2]}')">${o[0]}</button>`).join('')+`</div>`+
+ (qi>0?`<button class="back" onclick="qi--;drawQ()">← 前の質問に戻る</button>`:'');
+}
+function answer(k,v){ans[k]=v;qi++;drawQ();}
+function result(){
+ const scored=EV.map(e=>{
+  let sc=0;const rs=[];
+  if(ans.g!=='any'){if(e.genre===ans.g){sc+=3;rs.push(ans.g==='sports'?'スポーツ応援のご希望に合います':'文化系鑑賞のご希望に合います');}else sc-=99;}
+  if(ans.a!=='any'){if(e.area===ans.a){sc+=2;rs.push('行きやすい地域です');}else if(e.area!=='other') sc-=2;}
+  if(ans.d!=='any'){const isSat=e.w==='土';if((ans.d==='sat'&&isSat)||(ans.d==='weekday'&&!isSat)){sc+=2;rs.push(ans.d==='sat'?'土曜日の開催です':'平日の開催です');}}
+  if(ans.s!=='any'){if(e.seat===ans.s){sc+=2;rs.push(ans.s==='sit'?'座ってゆっくり観られます':'声援を送って楽しめます');}}
+  if(ans.io!=='any'){if(e.io===ans.io){sc+=1;rs.push(ans.io==='in'?'屋内の会場です':'屋外の会場です');}}
+  return {e,sc,rs};
+ }).filter(x=>x.sc>-50).sort((a,b)=>b.sc-a.sc).slice(0,3);
+ const qz=document.getElementById('quiz');
+ if(!scored.length){
+  qz.innerHTML=`<p style="font-size:16.5px;line-height:1.7">今の条件に合う直近の予定は見つかりませんでした。条件をゆるめて、もう一度お試しください。</p><button class="submit" onclick="startQuiz()">もう一度探す</button>`;
+  return;
+ }
+ qz.innerHTML=`<p style="font-size:17px;font-weight:700;line-height:1.6">あなたにおすすめの応援は、この${scored.length}件です</p>`+
+ scored.map(x=>`<div style="margin-top:12px"><p style="font-size:14.5px;color:#2A1757;font-weight:700">おすすめの理由：${x.rs.join(' ／ ')||'条件に近い予定です'}</p>${cardHTML(x.e)}</div>`).join('')+
+ `<button class="submit" onclick="startQuiz()">条件を変えて、もう一度探す</button>`;
+}
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(e){console.log(e)})}</script>
+</body></html>
